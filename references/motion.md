@@ -1,24 +1,26 @@
 # Motion vocabulary
 
-Start at the actual rendered size. Elevate motion only for meaningful feedback. For typical 24 px icons, ~0.5–1.5 px is enough at rest, ~1–3 px during activity, with deformation around ±2% when that suits the object. Treat these as starting values, not universal rules. The calibrated Paperball cloud is intentionally more expressive at its 84 × 63 CSS px footprint.
+Start at the actual rendered size. Elevate motion only for meaningful feedback. For typical 24 px icons, ~0.5–1.5 px is enough at rest, ~1–3 px during activity, with deformation around ±2% when that suits the object. Treat these as starting values, not universal rules. The Living Icons cloud uses a wider range of motion at its 84 × 63 CSS px display size.
 
 | Preset | Function | Physical metaphor | Behavior |
 |---|---|---|---|
 | Cloud | Sync | Buoyancy and soft aurora | Relaxed two-axis drift when synced, traveling light during sync, queue dots and rain |
-| Bulb | Inspiration | Light and energy | Warm rays brighten without rotating the bulb |
-| Paper | Draft | Flexible sheet | The fold moves slightly, with a cursor during editing |
-| Paper plane | Delivery | Directed flight | Glides diagonally with a restrained trace |
+| Bulb | Light switch | Light and energy | Warm rays brighten without rotating the bulb |
+| Paper | Document editing | Flexible sheet | Hold the sheet and fold still. On the third baseline, extend the last stroke from its fixed left margin and ease back. Keep the first two lines and all stroke widths unchanged |
+| Paper plane | Send | Directed flight | Glides diagonally with a restrained trace |
 | Heart | Favorite | Soft elasticity | Brief double beat |
-| Drop | Save | Surface tension | Neck stretches while the inner material settles |
-| Bell | Notification | Inertia | Pivots at the hanging point, with an opposing clapper |
+| Drop | Save | Surface tension | Stretch in flight, settle into a bead on save, flatten on impact after failure |
+| Bell | Notification | Inertia | Pivots at the hanging point, with an opposing clapper. Settle upright on completion and catch at an angle on failure |
 | Lock | Security | Mechanical latch | Lifts and opens the shackle, leaves it open on unlock |
-| Circular arrows | Update | Circulation | Spins during update, slowly stops on exit |
+| Circular arrows | Update | Circulation | On success, finish the turn and dissolve both arrows. Draw a matching check in their place, hold briefly, then fade back to the arrows. Only demos return to Available |
 
-## Paperball cloud baseline
+## Cloud sync preset
 
-Preserve the original cloud contour and layered treatment. Its synced preset at width 84 px has horizontal amplitude ±3 px, vertical amplitude ±5 px, deformation ±3%, tilt 0°, period 6 s, and label “所有灵感已云同步”. Amplitudes are measured relative to the resting center and scale proportionally when magnified. Hover adds a separate gentle transform without resetting the orbit. This preset is a design reference and does not modify the desktop client.
+Keep the rounded cloud contour and layered gradients. At 84 px wide, the synced cloud moves ±3 px horizontally and ±5 px vertically, with ±3% deformation, 0° tilt and a 6 s period. Use a localized label such as “Synced” or “已同步”. Amplitudes are measured relative to the resting center and scale proportionally when magnified. Hover adds a separate gentle transform without resetting the orbit. The host supplies the actual sync status and decides whether retry is available.
 
-Legacy `living-cloud` states map to `living-icon` as follows.
+On failure, keep the cloud silhouette and cool its material to 35% saturation and 85% brightness. Three fine drops descend 18 viewBox units over 1.8 seconds, staggered by 0.33 cycles. Freeze the rain at full visibility for reduced motion.
+
+Existing integrations that use `living-cloud` can map their state names to `living-icon` with this table.
 
 | Legacy | Unified | Host responsibility |
 |---|---|---|
