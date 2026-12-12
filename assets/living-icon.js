@@ -1,9 +1,9 @@
-/* Living Icons 1.3.1 · SVG Web Component · no runtime dependencies. */
+/* Living Icons 1.4.0 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.3.1';
+  const VERSION = '1.4.0';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -29,7 +29,7 @@
     cloud: {name:'云同步', en:'Living Cloud', material:'冰蓝 / 柔雾', verb:'浮力与极光', size:84, palette:'blue', box:'0 0 160 125', pivot:[80,60],
       detail:['所有灵感已云同步','等待同步…','正在同步灵感…','所有灵感已云同步','灵感同步失败','云同步不可用'],
       body:cloudSvg,
-      motion:{idle:[3,5,3,0,6],waiting:[.5,1.2,1.7,0,6],active:[.6,2.1,4,0,2.8],success:[3,5,3,0,6],error:[0,1.1,1.8,0,6]}},
+      motion:{idle:[3,5,3,0,6],waiting:[.5,1.2,1.7,0,6],active:[.6,2.1,4,0,2.8],success:[3,5,3,0,6],error:[0,1.008,1.8,0,6]}},
     bulb: {name:'灵感灯', en:'Living Bulb', material:'浅琥珀 / 暖光', verb:'呼吸与发光', size:24, palette:'honey',
       detail:['灵感就绪','等待点亮','正在点亮灵感','灵感已点亮','点亮失败','灵感灯不可用'],
       body:contour('M50 16C19 16 16 48 32 61Q39 67 39 74H61Q61 67 68 61C84 48 81 16 50 16Z')+
@@ -59,7 +59,7 @@
     drop: {name:'液滴保存', en:'Living Drop', material:'清蓝 / 局部水光', verb:'液态聚合', size:24, palette:'blue', defaultState:'success',
       detail:['可以保存','等待保存','正在保存','已保存','保存失败','保存不可用'],
       body:contour('M50 9C42 27 19 47 19 65C19 85 33 91 50 91C67 91 81 85 81 65C81 47 58 27 50 9Z')+
-        stroke('M30 62Q28 73 37 79','white',5,.65)+group('check',stroke('M39 61L47 69L63 51','white',4)),
+        stroke('M30 62Q28 73 37 79','white',5,.65),
       motion:{idle:[0,.25,1.2,0,4.5],active:[.28,1,4.2,1.2,1.6]}},
     bell: {name:'提醒', en:'Living Bell', material:'奶油金 / 暖金底面', verb:'惯性摇摆', size:24, palette:'honey',
       detail:['提醒就绪','等待提醒','正在提醒','提醒已处理','提醒失败','提醒不可用'],
@@ -82,14 +82,26 @@
         co(50,50,6,'fill="#8cb2dc"'),
       motion:{idle:[0,.24,.7,0,4.6],active:[0,.4,1,0,1.65]}},
   };
+  // Physical offsets (x,y,angle,width delta,height delta), relative to the idle drawing.
+  // Each row contains the waiting, working, settled and interrupted poses.
+  const poses={
+    bulb:[[0,4,0,-.08,-.08],[0,-2,0,.02,.04],[0,-3,0,.08,.06],[0,6,-14,-.05,-.09]],
+    paper:[[-2,2,-6,0,-.04],[1,0,3,0,0],[0,0,0,.06,.04],[1,5,9,-.08,-.14]],
+    mail:[[-6,5,10,-.12,-.12],[0,0,-6,0,0],[7,-7,0,-.15,-.15],[0,9,64,-.09,-.09]],
+    heart:[[0,3,0,-.16,-.12],[0,-1,0,.03,.06],[0,-2,0,.13,.13],[0,9,-13,-.02,-.25]],
+    drop:[[0,-5,0,-.23,-.09],[0,0,0,-.11,.06],[0,9,0,.21,-.23],[3,17,14,.31,-.54]],
+    bell:[[-2,0,-9,-.04,-.03],[0,0,3,0,0],[0,2,0,.07,-.08],[4,4,21,-.04,-.08]],
+    lock:[[0,2,0,0,-.04],[0,0,0,0,0],[0,4,0,0,0],[0,4,-10,.04,-.08]],
+    update:[[0,0,0,-.14,-.14],[0,0,0,.04,.04],[0,0,0,.12,.12],[0,5,-18,0,-.18]]
+  };
   const common = {waiting:[0,.3,.8,0,4.8],success:[0,0,0,0,4],error:[0,0,0,0,4],disabled:[0,0,0,0,4]};
   const dims = ['x','y','stretch','tilt','period'];
   const styles = `
     :host{display:inline-block;vertical-align:middle;position:relative;width:var(--li-width);height:var(--li-height);
       color:var(--li-ink);--li-ink:#384963;--li-tip:#fff;--li-line:#d9e1ed;--li-focus:#4c70b0;
-      --li-mark-bg:#f6f8fc;--li-ok:#397665;--li-error:#a54353;--li-wait:#667c99}
-    :host([theme="dark"]){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;--li-mark-bg:#232d40;--li-ok:#9ee7cc;--li-error:#ffb2c0;--li-wait:#b9c9e7}
-    @media(prefers-color-scheme:dark){:host(:not([theme="light"])){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;--li-mark-bg:#232d40;--li-ok:#9ee7cc;--li-error:#ffb2c0;--li-wait:#b9c9e7}}
+      }
+    :host([theme="dark"]){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;}
+    @media(prefers-color-scheme:dark){:host(:not([theme="light"])){--li-ink:#e1eaf7;--li-tip:#282e3d;--li-line:#49536a;--li-focus:#a1c3ff;}}
     #hit{position:absolute;display:grid;place-items:center;inset:0;width:100%;height:100%;padding:0;border:0;
       border-radius:8px;background:none;color:inherit;cursor:default;-webkit-tap-highlight-color:transparent}
     #hit.action{cursor:pointer}
@@ -158,15 +170,11 @@
   const escapeRefs = (str,uid) => str.replaceAll(/id="([a-z-]+)"/g,'data-art="$1" id="'+uid+'-$1"')
     .replaceAll(/url\(#([a-z-]+)\)/g,'url(#'+uid+'-$1)');
   const selectAttr = (value,choices,fallback) => choices.includes(value)?value:fallback;
-  const statusPaths = {
-    success:'m -4 0 2.6 2.6 5.8-6.1',error:'M0-4v4m0 3.3v.1',
-    waiting:'M-4 0h.1M0 0h.1M4 0h.1',active:'M-4 2v-4m4 6v-8m4 6v-4',disabled:'m-3 3 6-6'
-  };
   class LivingIcon extends HTMLElement {
     static observedAttributes=['icon','state','size','theme','label','action','reduced','decorative'];
     #uid = 'living-'+(++nextId);
     #art; #parts; #hit; #visual; #tip; #svg; #artMarkup; #root;
-    #target={}; #values={}; #weights={}; #motion={}; #last=0; #phase=0; #angle=0; #counter=0; #pop=1; #seen;
+    #target={}; #values={}; #weights={}; #motion={}; #last=0; #phase=0; #angle=0; #counter=0; #weather=0; #pop=1; #seen;
     #click = (event)=> {
       if (!this.action || this.state==='disabled' || this.decorative) return;
       this.dispatchEvent(new CustomEvent('living-activate',{bubbles:true,composed:true,detail:{icon:this.icon,state:this.state,source:event.detail===0?'keyboard':'pointer'}}));
@@ -245,13 +253,8 @@
       if(a!==this.#art){
         this.#art=a;
         const cloud=this.icon==='cloud', dim=cloud?'0 0 160 125':'0 0 100 100';
-        const bx=cloud?125:76,by=cloud?92:77,scale=cloud?1.18:1;
-        const marks=Object.entries(statusPaths).map(([state,path])=>group('mark-'+state,
-          '<circle r="9.5" fill="var(--li-mark-bg)" stroke="currentColor" stroke-width=".8"/>'+p(path,
-          'fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"'),
-          'opacity="0" transform="translate('+bx+' '+by+') scale('+scale+')" style="color:var(--li-'+({error:'error',success:'ok',waiting:'wait',active:'wait',disabled:'wait'}[state])+')"')).join('');
         this.#artMarkup=escapeRefs('<defs><linearGradient id="fill" x1="0" y1="0" x2="'+(a.palette==='honey'||a.palette==='blue'?'.8':'.9')+'" y2="1"><stop stop-color="var(--start)"/><stop offset="1" stop-color="var(--end)"/></linearGradient></defs>'+
-          group('body',a.body)+marks,this.#uid);
+          group('body',a.body),this.#uid);
         this.#visual.innerHTML='<svg viewBox="'+dim+'" aria-hidden="true" focusable="false">'+this.#artMarkup+'</svg>';
         this.#svg=this.#visual.firstElementChild;
         this.#parts=Object.fromEntries([...this.#svg.querySelectorAll('[data-part], [data-art]')].map(n=>[n.getAttribute('data-art')||n.dataset.part,n]));
@@ -324,10 +327,15 @@
       const shiftY=(k==='mail'? -mailwave:wave)*m.y-impulse*(isCloud?0:1.3);
       const deform=(reduced?0:beat)*m.stretch/100;
       const lean=(reduced?0:(k==='bell'?wave*(.7+.3*Math.cos(2*phase)):Math.sin(phase+1.05))*m.tilt);
-      n.body.setAttribute('transform','translate('+(shiftX*px).toFixed(4)+' '+(shiftY*px).toFixed(4)+') translate('+cx+' '+cy+') rotate('+lean.toFixed(4)+') scale('+(1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
+      const pose=poses[k],done=w.success;
+      const blend=i=>pose ? waiting*pose[0][i]+busy*pose[1][i]+done*pose[2][i]+error*pose[3][i] : 0;
+      const angle=lean+blend(2)+(k==='bell'?impulse*16:0);
+      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
       n.body.setAttribute('opacity',(1-disabled*.48).toFixed(4));
-      n.body.style.filter=disabled||error?'saturate('+(1-.65*error-.7*disabled)+')':'';
+      n.body.style.filter=disabled||(!isCloud&&error)?'saturate('+(1-.65*error-.7*disabled)+')':'';
       if(isCloud){
+        if(!reduced)this.#weather=(this.#weather+dt)%9;
+        n.material.style.filter=error?'saturate('+(1-.65*error)+') brightness('+(1-.15*error)+')':'';
         const rotation=reduced?0:dt*busy*(504/Math.max(.6,m.period));
         this.#angle=(this.#angle+rotation)%360;
         this.#counter=(this.#counter-rotation*.64)%360;
@@ -335,28 +343,30 @@
         n.aurora.setAttribute('transform','rotate('+(reduced?0:this.#angle)+' 80 60)');
         n.reverse.setAttribute('transform','rotate('+(reduced?0:this.#counter-this.#angle)+' 80 60)');
         n.rain.setAttribute('opacity',error.toFixed(4));n.queue.setAttribute('opacity',waiting.toFixed(4));
-        Array.from(n.rain.children).forEach((d,i)=>{
-          const f=(phase/Math.PI/2+i*.32)%1;
-          d.setAttribute('opacity',reduced?1:Math.sin(f*Math.PI));d.setAttribute('transform','translate(0 '+(reduced?0:(-3+f*9))+')');
+        if(waiting) Array.from(n.queue.children).forEach((point,i)=>{
+          const f=((this.#weather-i*.22)%3+3)%3;
+          point.setAttribute('opacity',reduced?1:clamp((f-.15)/.4)*clamp((2.45-f)/.45));
+          point.setAttribute('transform','translate('+(reduced?0:-20*(1-clamp(f/.55))+20*clamp((f-2)/.45))+' 0)');
         });
-        Array.from(n.queue.children).forEach((d,i)=>{
-          d.setAttribute('opacity',reduced?1:.28+.72*(.5+.5*Math.sin(phase-i*1.2)));
+        if(error) Array.from(n.rain.children).forEach((drop,i)=>{
+          const f=(this.#weather/1.8+i*.33)%1;
+          drop.setAttribute('opacity',reduced?1:Math.sin(Math.PI*f));
+          drop.setAttribute('transform','translate(0 '+(reduced?0:-5+18*f)+')');
         });
       }
-      if(n.rays)n.rays.setAttribute('opacity',(.57+busy*(reduced?.43:(.25+.18*wave))).toFixed(3));
-      if(n.fold)n.fold.setAttribute('transform','translate(59 11) skewY('+(wave*busy*9)+') translate(-59 -11)');
-      if(n.cursor)n.cursor.setAttribute('opacity',(.53*w.idle+busy*(reduced?1:.55+.45*wave)).toFixed(3));
-      if(n.trail)n.trail.setAttribute('opacity',(.82*(1-busy)+busy*(reduced?1:.72+.28*wave)).toFixed(3));
-      if(n.check)n.check.setAttribute('opacity',w.success.toFixed(4));
-      if(n.clapper)n.clapper.setAttribute('transform','translate('+(-wave*busy*3)+' 0)');
-      if(n.shackle){const lift=(reduced?busy*.6:busy*(.45+.35*wave))*8+w.success*10;
-        n.shackle.setAttribute('transform','translate(0 '+(-lift)+') rotate('+(lift*1.45)+' 31 42)');}
-      if(n.rotor){this.#angle=(this.#angle+(reduced?0:dt*busy*360/Math.max(.6,m.period)))%360;
-        n.rotor.setAttribute('transform','rotate('+(reduced?0:this.#angle)+' 50 50)');}
-      for(const key of Object.keys(statusPaths)){
-        let weight=w[key];
-        if((isCloud && (key==='waiting'||key==='success')) || ((k==='lock'||k==='drop')&&key==='success') || (key==='active'&&!reduced))weight=0;
-        n['mark-'+key].setAttribute('opacity',weight.toFixed(4));
+      if(n.rays)n.rays.setAttribute('opacity',.36*w.idle+done+busy*(reduced?.8:.7+.29*wave));
+      if(n.fold)n.fold.setAttribute('transform','translate(59 11) skewY('+(wave*busy*9+waiting*14+error*32)+') scale('+(1-.32*done)+') translate(-59 -11)');
+      if(n.cursor)n.cursor.setAttribute('opacity',.53*w.idle+busy*(reduced?1:.55+.45*wave));
+      if(n.trail)n.trail.setAttribute('opacity',.32*w.idle+done+busy*(reduced?1:.72+.28*wave));
+      if(n.clapper)n.clapper.setAttribute('transform','translate('+(-wave*busy*10+8*waiting-13*error-12*impulse)+' '+(-5*done-3*error)+')');
+      if(n.shackle){
+        const lift=(reduced?busy*.6:busy*(.45+.35*wave))*6+done*10+waiting*2;
+        n.shackle.setAttribute('transform','translate(0 '+(-lift)+') rotate('+(-done*18)+' 31 42)');
+      }
+      if(n.rotor){
+        this.#angle=(this.#angle+(reduced?0:dt*busy*360/Math.max(.6,m.period)))%360;
+        const offset=reduced?45*busy:this.#angle;
+        n.rotor.setAttribute('transform','rotate('+(offset+25*waiting-38*error)+' 50 50)');
       }
       return !reduced&&(fading||moving||rhythmic||popOn||Math.abs(impulse)>.001);
     }

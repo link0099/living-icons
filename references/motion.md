@@ -9,8 +9,8 @@ Start at the actual rendered size. Elevate motion only for meaningful feedback. 
 | Paper | Draft | Flexible sheet | The fold moves slightly, with a cursor during editing |
 | Paper plane | Delivery | Directed flight | Glides diagonally with a restrained trace |
 | Heart | Favorite | Soft elasticity | Brief double beat |
-| Drop | Save | Surface tension | Neck stretches while the inner material settles |
-| Bell | Notification | Inertia | Pivots at the hanging point, with an opposing clapper |
+| Drop | Save | Surface tension | Stretch in flight, settle into a bead on save, flatten on impact after failure |
+| Bell | Notification | Inertia | Pivots at the hanging point, with an opposing clapper. Settle upright on completion and catch at an angle on failure |
 | Lock | Security | Mechanical latch | Lifts and opens the shackle, leaves it open on unlock |
 | Circular arrows | Update | Circulation | Spins during update, slowly stops on exit |
 
@@ -18,7 +18,7 @@ Start at the actual rendered size. Elevate motion only for meaningful feedback. 
 
 Preserve the original cloud contour and layered treatment. Its synced preset at width 84 px has horizontal amplitude ±3 px, vertical amplitude ±5 px, deformation ±3%, tilt 0°, period 6 s, and label “所有灵感已云同步”. Amplitudes are measured relative to the resting center and scale proportionally when magnified. Hover adds a separate gentle transform without resetting the orbit. This preset is a design reference and does not modify the desktop client.
 
-Legacy `living-cloud` states map to `living-icon` as follows.
+For failure, keep Paperball’s cloud silhouette and cool the material to 35% saturation and 85% brightness. Three fine drops descend 18 viewBox units over 1.8 seconds, staggered by 0.33 cycles. Freeze the rain at full visibility for reduced motion.\n\nLegacy `living-cloud` states map to `living-icon` as follows.
 
 | Legacy | Unified | Host responsibility |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Living Icons 1.3.1 API
+# Living Icons 1.4.0 API
 
 Use the dependency-free SVG Web Component at `assets/living-icon.js`. Copy it verbatim alongside the app importing it. The studio and its exported single-file HTML embed this same runtime. No remote scripts or fonts are required.
 

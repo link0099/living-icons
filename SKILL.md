@@ -2,13 +2,17 @@
 name: living-icons
 description: Design, prototype, tune, and integrate organic animated UI icons and state indicators with restrained physical motion. Use for LivingCloud, Living Icons, Paperball-style microinteractions, stateful SVG or Web Components, and interactive previews for hover, waiting, success, error, or disabled states. 支持中文与英文提示。
 ---
-# Living Icons · 1.3.1
+# Living Icons · 1.4.0
 
 Minimal in form, alive in motion. Let each recognizable object communicate its own function and state through its physical behavior. Keep the host UI intact.
 
 ## Living Minimalism
 
 Use the reference order **minimal form → organic soft skeuomorphism → natural, state-aware motion → restrained expression**. Read [style fingerprints](references/style.md) when matching the original icon set or designing the surrounding UI. Keep the deliberate contrast: the interface provides order and the functional objects provide life.
+
+## Express state through the object
+
+Sketch the object's resting, working, settled and interrupted poses first. Animate its silhouette, material and moving parts continuously from the current pose. Use secondary elements only if they belong physically to the object and share its lighting, weight and timing. Never attach generic status badges or draw checks, exclamation marks, crosses or slashes over the artwork. Preserve accessible names and host feedback. Inspect still frames in reduced motion and at actual size.
 
 ## Start with the real UI
 
@@ -26,7 +30,7 @@ Use the reference order **minimal form → organic soft skeuomorphism → natura
 
 Check on the actual intended footprint, in light and dark, at rest and during hover or keyboard focus. Test one normal path and one error/recovery path, repeated fast switches, repeated instances, disabled clicks, system reduced motion, and fixed layout bounds across all transitions. Report the surfaces actually tested. Never equate preview behavior with deployment or real business operations.
 
-## 中文快速指南
+## 中文快速指南\n\n状态由主体自身的形变、材质和部件运动表达。禁止外挂角标、在主体内嵌入对勾或叠加感叹号。辅助元素必须与主体同风格、有物理联系。云同步失败复用纸团冷灰雨云，铃铛完成时回摆收稳。保留文字提示和无障碍名称。
 
 1. 先看现有界面、实际像素尺寸、深浅主题和真实业务状态。没有基线时标注假设，不把概念稿说成已验收。
 2. 用一眼可认的轮廓和轻拟物材质。让云漂浮、铃铛摆动、纸飞机滑翔，避免套用同一段动效。
