@@ -1,9 +1,9 @@
-/* Living Icons 1.4.2 · SVG Web Component · no runtime dependencies. */
+/* Living Icons 1.5.0 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.2';
+  const VERSION = '1.5.0';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -440,13 +440,20 @@
     version:VERSION, states, stateText, limits:numeric,
     // Bind any number of named business states to physical poses and accessible copy.
     bindScene(element, mapping){
-      const entries=new Map(Object.entries(mapping).map(([name,{pose,label}])=>{
-        if(!states.includes(pose)||typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+name);
-        return [name,{pose,label}];
-      }));
+      const entries=new Map();
+      const rows=Array.isArray(mapping)?mapping:Object.entries(mapping).map(([id,entry])=>({...entry,id}));
+      const base=element.motion||{};
+      const tunes=rows.some(row=>row?.motion);
+      if(!rows.length)throw new TypeError('Expected one or more states');
+      for(const {id,pose,label,motion} of rows){
+        if(typeof id!=='string'||!id.trim()||entries.has(id)||!states.includes(pose)||
+          typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+id);
+        entries.set(id,{pose,label,motion:clean({[pose]:motion})[pose]});
+      }
       return name=>{
         const entry=entries.get(name);
         if(!entry)throw new RangeError('Unknown state: '+name);
+        if(tunes)element.motion={...base,[entry.pose]:{...base[entry.pose],...entry.motion}};
         element.label=entry.label;
         element.state=entry.pose;
       };

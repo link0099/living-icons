@@ -1,8 +1,8 @@
 ---
 name: living-icons
-description: Design, prototype, tune, and integrate organic animated UI icons and state indicators with restrained physical motion. Use for LivingCloud, Living Icons, Paperball-style microinteractions, stateful SVG or Web Components, and interactive previews for hover, waiting, success, error, or disabled states. 支持中文与英文提示。
+description: Design, prototype, tune, and integrate organic animated UI icons and state indicators with restrained physical motion. Use for LivingCloud, Living Icons, Paperball-style microinteractions, stateful SVG or Web Components, and interactive previews for hover, waiting, success, error, or disabled states. Infer task-specific state counts or follow the user’s state names and order. 支持中文与英文提示、自定义状态数量和按场景推断。
 ---
-# Living Icons · 1.4.2
+# Living Icons · 1.5.0
 
 Minimal in form, alive in motion. Let each recognizable object communicate its own function and state through its physical behavior. Keep the host UI intact.
 
@@ -10,9 +10,14 @@ Minimal in form, alive in motion. Let each recognizable object communicate its o
 
 Use the reference order **minimal form → organic soft skeuomorphism → natural, state-aware motion → restrained expression**. Read [style fingerprints](references/style.md) when matching the original icon set or designing the surrounding UI. Keep the deliberate contrast: the interface provides order and the functional objects provide life.
 
-## Express state through the object
+## Choose states for the task
 
-Start with a single concrete product action. List only the real conditions, transitions and labels the host exposes. A static or two-state control is valid. Never require a fixed number of states. Collection names and engine poses are examples, not a business contract. Use the selected preset's states and caption in previews, demos and exports. For product-specific names, use bindScene or a native equivalent. Design new motion when a real condition needs its own visual behavior.
+1. Use the user's names and order exactly. If only a count is given, deliver that many slots, including one or more than six. Preserve all names if they exceed the requested count and report the conflict.
+2. Otherwise inspect the host and infer the smallest useful set from its actions and visible outcomes. A local favorite toggles on and off. A server-backed favorite may also expose submission and retry. A request for a preview says nothing about the product state. Treat hover and focus separately.
+3. Draft the plan with `python3 scripts/plan_states.py --scene "Local favorite" --lang en`. Pass explicit labels with `--states` and a requested quantity with `--count`. See [state planning](references/integration.md#plan-a-scene). Use `--mode product` when inspecting an existing app. For an unknown action, start with a single neutral pose. Clearly mark suggested names, missing names and unverified behavior.
+4. Use the selected states in the preview, demos and export. Match each to physical motion and a label. Keep accessible text clear if poses are shared. Add a specific gesture when a distinction needs its own visual cue. Apply only verified conditions in production.
+
+## Express state through the object
 
 Preserve the object's internal layout. For writing, hold the sheet, fold and earlier lines still. Extend and retract only the final line from its left edge with unchanged spacing, weight and end caps. Animate its silhouette, material and moving parts continuously from the current pose. Use secondary elements only if they belong physically to the object and share its lighting, weight and timing. Keep generic status badges, punctuation and overlaid checks out of the artwork. For the Update preset only, finish the rotation, let the arrows recede and draw a brief, centered check with the same stroke and material before restoring the arrows. Only preview hosts return to Available automatically. Preserve real update status in products. Preserve accessible names and host feedback. Inspect still frames in reduced motion and at actual size.
 
@@ -24,7 +29,7 @@ Preserve the object's internal layout. For writing, hold the sheet, fold and ear
 
 ## Choose the output
 
-- **Preview or tuning.** Generate the standalone local studio with `python3 scripts/build_studio.py /absolute/path/Living-Icons-Studio.html`. It includes nine editable presets, theme and size comparisons, state simulations and configuration export. For a specific design, remove unrelated presets or adapt the studio to the supplied UI rather than sharing an unchanged catalog as a bespoke result. Use actual-size and enlarged side-by-side or paired views. Compare against the current baseline when revising.
+- **Preview or tuning.** Generate the standalone local studio with `python3 scripts/build_studio.py /absolute/path/Living-Icons-Studio.html`. Add `--plan /absolute/path/plan.json` to import a saved plan. The studio also supports manual state editing, nine presets, theme and size comparisons, demos and configuration export. For a specific design, remove unrelated presets or adapt the studio to the supplied UI rather than sharing an unchanged catalog as a bespoke result. Use actual-size and enlarged side-by-side or paired views. Compare against the current baseline when revising.
 - **Component.** Copy `assets/living-icon.js` for plain HTML/Electron or a framework using custom elements. For React, copy both that runtime and `assets/LivingIcon.jsx`. Follow the [API contract and examples](references/integration.md). Reuse the exact art and motion values from the accepted preview. If adding artwork, add a named descriptor with themed material, small-size silhouette, and motion reflecting its metaphor. When the host cannot run custom elements (e.g. WeChat mini programs or native UI), use the studio for design review and implement the equivalent in host-native UI.
 - **Existing product.** Scope changes to the task. Keep real asynchronous results, error/retry logic and stale response handling in the host. If asked only for preview, do not edit the production project.
 
@@ -34,7 +39,7 @@ Check on the actual intended footprint, in light and dark, at rest and during ho
 
 ## 中文快速指南
 
-Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。先确认使用场景，再逐项列出真实状态和转换条件。状态数量不限，不给每个图标套六态。静态展示、二态切换和多阶段任务都可以。预览、演示与导出只保留本场景的状态。稿件编辑时固定纸张、折角和前两行，仅让末行沿原有排版伸缩。
+Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。先确认使用场景，再逐项列出真实状态和转换条件。状态数量不限，不给每个图标套六态。用户指定名称时保留名称和顺序，只给数量时按数量规划，包含单态和超过六态。未指定时从真实行为推断，线索不足先用单一常态。建议和待命名项标为待确认。示例命令见[状态规划](references/integration.md#plan-a-scene)。预览、演示与导出只保留本场景的状态。稿件编辑时固定纸张、折角和前两行，仅让末行沿原有排版伸缩。
 
 状态由主体自身的形变、材质和部件运动表达。禁止外挂角标和叠加通用状态符号。更新图标完成时，双箭头转完让位，中央以同材质描出短暂的对勾，再淡出并恢复双箭头。只有演示页面自动回到「可更新」，产品以真实更新结果为准。辅助元素必须与主体同风格、有物理联系。云同步失败复用纸团冷灰雨云，铃铛完成时回摆收稳。保留文字提示和无障碍名称。
 

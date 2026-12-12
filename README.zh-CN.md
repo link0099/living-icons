@@ -18,6 +18,19 @@ Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。�
 
 > 用 Living Icons 设计一个同步状态图标。保留现有布局，先给我看实际尺寸的交互预览，不改正式代码。
 
+## 自定义图标状态
+
+1.5.0 支持在控制台手动编辑状态，也可以让 Skill 根据使用场景推断。比如本地收藏只需「未收藏、已收藏」。如果还要显示提交进度和失败重试，就增加「提交中、提交失败」。
+
+在 Skill 目录执行以下命令，即可生成离线预览。
+
+```sh
+python3 scripts/plan_states.py --icon heart --scene "收藏需要同步服务器，提交中，提交失败可重试" > plan.json
+python3 scripts/build_studio.py preview.html --plan plan.json
+```
+
+用 `--states 未收藏 已收藏` 指定名称和顺序，或用 `--count 3` 只指定数量。名称不足时会补充建议和待命名项，并用 `needsReview` 标明。接入已有产品时加 `--mode product`，按实际业务核对建议。详见[状态规划](references/integration.md#plan-a-scene)。
+
 ## 接入产品
 
 浏览器或 Electron 直接用 [`living-icon.js`](assets/living-icon.js)；React 则把它与 [`LivingIcon.jsx`](assets/LivingIcon.jsx) 放在同一目录。用 `label` 提供中文或英文提示。同步结果、进度和重试仍由产品处理，图标只负责展示和反馈。原生应用及微信小程序可参考预览参数，需用原生组件实现。

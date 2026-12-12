@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Living Icons 1.4.2 · 动效调试台</title>
+<title>Living Icons 1.5.0 · 动效调试台</title>
 <style>*{box-sizing:border-box}
 :root{--base:#f5f5f3;--panel:#fdfdfc;--line:#dfdfdc;--ink:#202124;--muted:#555962;--sub:#efefed;--accent:#335c96;--accent-wash:#e9eef7;--plinth:#edeeef;--stage-soft:#e8effa;--radius:20px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:light}
 :root[data-surface=dark]{--base:#171819;--panel:#1c1d1f;--line:#333538;--ink:#eeeff0;--muted:#a9acb3;--sub:#232426;--accent:#bacdf1;--accent-wash:#293344;--plinth:#191a1c;--stage-soft:#262e3c;color-scheme:dark}
@@ -88,12 +88,29 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
 @media(max-width:730px){.workspace{grid-template-columns:1fr}.plinth{min-height:227px}.mast{padding:0 18px;height:57px}main{padding:0 18px}.intro{padding:28px 0 20px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.principles{grid-template-columns:1fr;gap:13px}}
 @media(max-width:480px){.brand span{display:none}.mast-end{gap:10px}.mast-end a{font-size:10px}.intro{display:block}.intro-note{display:none}.canvas,.inspector{padding:13px}.collection-head{display:block}.collection-head>p{text-align:left;margin-top:3px}.range{grid-template-columns:58px minmax(0,1fr) 54px}.page-foot{align-items:start}.page-foot .text-button{text-align:right}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+#state-editor{background:var(--base);color:var(--ink);width:min(460px,94vw);max-width:none;max-height:92svh;border:1px solid color-mix(in srgb,var(--line) 44%,transparent);border-radius:20px;padding:clamp(16px,4vw,26px);box-shadow:0 20px 70px #070b192a;text-align:left}
+#state-editor::backdrop{background:#05070c69;backdrop-filter:blur(6px)}
+#state-heading{font-size:21px;letter-spacing:-.025em}
+#state-note{font-size:13px;color:var(--muted);line-height:1.65;margin:6px 0 14px}
+#state-editor .state-amount,.state-actions{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#state-count{width:84px}
+#state-rows{max-height:38svh;overflow-y:auto;margin:12px 0 0}
+.state-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(94px,32%) 30px;align-items:center;gap:6px;margin-bottom:8px}
+#state-editor input,#state-editor select{font:inherit;font-size:14px;min-width:0;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--panel,var(--soft));color:var(--ink);border-radius:9px;padding:7px 8px;height:38px}
+.state-line button{border:none;background:none;font-size:19px;color:var(--muted);height:36px}
+#state-editor button:disabled{opacity:.32;cursor:default}
+#state-editor .text-button,#edit-states{font-size:13px;min-height:34px}
+.state-actions{margin-top:18px}.state-actions #preset-states{margin-right:auto}
+#cancel-states{border:0}#apply-states{background:var(--ink);color:var(--base);min-height:36px;padding:6px 16px;border-radius:20px;border:0;font-size:14px}
+#states[data-custom=true]{display:flex;flex-wrap:wrap;gap:5px;max-height:164px;overflow:auto}
+#states[data-custom=true] button{white-space:normal;overflow-wrap:anywhere;max-width:100%;padding:5px 7px}
+#live-message,#edit-target{overflow-wrap:anywhere;max-width:100%}
 </style>
 </head>
 <body>
 <header class="mast">
   <div class="brand"><i aria-hidden="true"></i> LIVING ICONS <span>STUDIO</span></div>
-  <nav class="mast-end" aria-label="调试台导航"><a href="#collection-title">图标图鉴</a><a href="#style-title">设计语言</a><span class="version">V1.4.2</span></nav>
+  <nav class="mast-end" aria-label="调试台导航"><a href="#collection-title">图标图鉴</a><a href="#style-title">设计语言</a><span class="version">V1.5.0</span></nav>
 </header>
 <main>
   <section class="intro" aria-labelledby="title">
@@ -125,7 +142,7 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
     <aside class="inspector" aria-labelledby="inspector-title">
       <header class="inspector-head"><div><p class="eyebrow">MOTION CONTROLS</p><h2 id="inspector-title">参数</h2></div><button class="text-button" id="reset" type="button">恢复预设</button></header>
       <div class="bar">
-        <div class="label-row"><h3 id="states-name">状态</h3><span>只影响预览</span></div>
+        <div class="label-row"><h3 id="states-name">状态</h3><button id="edit-states" class="text-button" type="button"></button></div>
         <div id="states" class="states" role="group" aria-labelledby="states-name"></div>
         <div class="quick-tests"><button type="button" class="quiet-button" id="play-ok">演示成功</button><button type="button" class="quiet-button" id="play-error">演示失败</button><label class="check"><input type="checkbox" id="reduced"> 减少动效</label></div>
       </div>
@@ -156,14 +173,28 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
   </section>
   <footer class="page-foot"><span>Living Icons · Minimal in form. Alive in motion.</span><button type="button" class="text-button" id="runtime-download">下载 Web 组件源码</button></footer>
 </main>
+<dialog id="state-editor" aria-labelledby="state-heading">
+  <form id="state-form">
+    <h2 id="state-heading"></h2>
+    <p id="state-note"></p>
+    <label class="state-amount"><span id="count-label"></span><input id="state-count" type="number" min="1" max="1000" required step="1"></label>
+    <div id="state-rows"></div>
+    <button type="button" class="text-button" id="add-state"></button>
+    <div class="state-actions">
+      <button type="button" class="text-button" id="preset-states"></button>
+      <button type="button" class="quiet-button" id="cancel-states"></button>
+      <button type="submit" class="primary" id="apply-states"></button>
+    </div>
+  </form>
+</dialog>
 <dialog id="copy-fallback" aria-labelledby="copy-title"><h2 id="copy-title">复制配置</h2><p>选中以下内容后可手动复制。</p><textarea readonly aria-label="配置 JSON" rows="12"></textarea><form method="dialog"><button class="primary">关闭</button></form></dialog>
 <div id="toast" role="status"></div>
-<script id="li-runtime">/* Living Icons 1.4.2 · SVG Web Component · no runtime dependencies. */
+<script id="li-runtime">/* Living Icons 1.5.0 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.2';
+  const VERSION = '1.5.0';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -600,13 +631,20 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
     version:VERSION, states, stateText, limits:numeric,
     // Bind any number of named business states to physical poses and accessible copy.
     bindScene(element, mapping){
-      const entries=new Map(Object.entries(mapping).map(([name,{pose,label}])=>{
-        if(!states.includes(pose)||typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+name);
-        return [name,{pose,label}];
-      }));
+      const entries=new Map();
+      const rows=Array.isArray(mapping)?mapping:Object.entries(mapping).map(([id,entry])=>({...entry,id}));
+      const base=element.motion||{};
+      const tunes=rows.some(row=>row?.motion);
+      if(!rows.length)throw new TypeError('Expected one or more states');
+      for(const {id,pose,label,motion} of rows){
+        if(typeof id!=='string'||!id.trim()||entries.has(id)||!states.includes(pose)||
+          typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+id);
+        entries.set(id,{pose,label,motion:clean({[pose]:motion})[pose]});
+      }
       return name=>{
         const entry=entries.get(name);
         if(!entry)throw new RangeError('Unknown state: '+name);
+        if(tunes)element.motion={...base,[entry.pose]:{...base[entry.pose],...entry.motion}};
         element.label=entry.label;
         element.state=entry.pose;
       };
@@ -647,9 +685,117 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
   const request=new URLSearchParams(location.search);
   if(Object.hasOwn(library,request.get('icon')))prefs.icon=request.get('icon');
   if(['dark','light'].includes(request.get('theme')))prefs.theme=request.get('theme');
-  state=library[prefs.icon].states.includes(request.get('state'))?request.get('state'):library[prefs.icon].defaultState;
+  const langNow=()=>'zh-CN';
+  const txt=(cn,en)=>langNow()==='zh-CN'?cn:en;
+  const embedded=$('li-plan')?JSON.parse($('li-plan').textContent):null;
+  const plans=Object.create(null);
+  const planKey='living-icons-scenes-v1';
+  function setPlan(icon,rows){
+    const ids=new Set();
+    if(!Object.hasOwn(library,icon)||!Array.isArray(rows)||!rows.length)return false;
+    const clean=[];
+    for(const row of rows){
+      if(!row||typeof row.id!=='string'||!row.id.trim()||ids.has(row.id)||
+        typeof row.label!=='string'||!row.label.trim()||!api.states.includes(row.pose))return false;
+      ids.add(row.id);
+      const motion=api.sanitizeMotion({[row.pose]:row.motion})[row.pose]||{};
+      clean.push({id:row.id,label:row.label.trim(),pose:row.pose,motion});
+    }
+    plans[icon]=clean;
+    return true;
+  }
+  if(embedded){
+    if(!setPlan(embedded.icon,embedded.states))throw Error('Invalid embedded state plan');
+    prefs.icon=embedded.icon;
+  }else{
+    try{
+      const saved=JSON.parse(localStorage.getItem(planKey)||'{}');
+      for(const [id,rows] of Object.entries(saved))setPlan(id,rows);
+    }catch{}
+  }
+  const savePlan=()=>{
+    if(embedded)return;
+    try{localStorage.setItem(planKey,JSON.stringify(plans))}catch{}
+  };
+  const custom=()=>plans[prefs.icon];
+  const keys=()=>custom()?.map(r=>r.id)??library[prefs.icon].states;
+  const initial=()=>custom()?.[0].id??library[prefs.icon].defaultState;
+  const entry=key=>custom()?.find(r=>r.id===key);
+  const pose=key=>entry(key)?.pose??key;
+  const caption=key=>entry(key)?.label??library[prefs.icon].caption(key,langNow());
+  const currentMotion=()=>custom()?{[pose(state)]:entry(state).motion}:config();
+  const editor=$('state-editor'),rows=$('state-rows'),amount=$('state-count');
+  function updateCount(){
+    amount.max=Math.max(1000,rows.children.length);
+    amount.value=rows.children.length;
+    for(const line of rows.children)line.lastChild.disabled=rows.children.length===1;
+  }
+  let nextId=0;
+  function addLine(row){
+    const line=document.createElement('div');
+    line.className='state-line';
+    const label=document.createElement('input'),select=document.createElement('select'),del=document.createElement('button');
+    label.type='text';label.required=true;
+    label.value=row?.label||txt('状态 ','State ')+(rows.children.length+1);
+    label.ariaLabel=txt('状态名称','State name');
+    label.oninput=()=>label.setCustomValidity('');
+    select.ariaLabel=txt('动效基础','Base motion');
+    const names=txt(['静息','等待','进行中','完成','异常','禁用'],['Rest','Wait','Active','Success','Error','Disabled']);
+    api.states.forEach((key,i)=>select.add(new Option(names[i],key)));
+    const taken=new Set(row?[]:Array.from(rows.querySelectorAll('select'),field=>field.value));
+    const poses=[...library[prefs.icon].states,'idle','active','success','waiting','error'];
+    select.value=row?.pose||poses.find(key=>!taken.has(key))||'idle';
+    del.type='button';del.textContent='−';del.ariaLabel=txt('移除状态','Remove state');
+    del.onclick=()=>{line.remove();updateCount()};
+    line.dataset.id=row?.id||('local-'+Date.now()+'-'+ ++nextId);
+    line.append(label,select,del);rows.append(line);
+  }
+  function changeCount(){
+    if(!amount.checkValidity())return;
+    while(rows.children.length>amount.valueAsNumber)rows.lastChild.remove();
+    while(rows.children.length<amount.valueAsNumber)addLine();
+    updateCount();
+  }
+  amount.onchange=changeCount;
+  $('add-state').onclick=()=>{
+    addLine();updateCount();rows.lastChild.firstChild.focus();rows.lastChild.firstChild.select();
+  };
+  $('edit-states').onclick=()=>{
+    interrupt();
+    $('state-heading').textContent=txt('自定义状态','Custom states');
+    $('state-note').textContent=txt('按演示顺序填写名称，选择基础动作。相同动作的参数可以分别调节。','Name states in playback order. States can share a base motion and still be tuned separately.');
+    $('count-label').textContent=txt('状态数量','Number of states');
+    $('add-state').textContent=txt('＋ 添加状态','＋ Add state');
+    $('preset-states').textContent=txt('恢复自动','Use defaults');
+    $('cancel-states').textContent=txt('取消','Cancel');
+    $('apply-states').textContent=txt('应用','Apply');
+    rows.replaceChildren();
+    for(const id of keys())addLine({id,pose:pose(id),label:caption(id)});
+    updateCount();editor.showModal();
+  };
+  function finishEdit(){
+    interrupt();editor.close();savePlan();delete stateGroup.dataset.icon;
+    state=initial();refresh();
+  }
+  $('preset-states').onclick=()=>{delete plans[prefs.icon];finishEdit()};
+  $('cancel-states').onclick=()=>editor.close();
+  $('state-form').onsubmit=e=>{
+    e.preventDefault();changeCount();
+    const next=[];
+    for(const line of rows.children){
+      const [input,select]=line.children,id=line.dataset.id,label=input.value.trim();
+      if(!label){
+        input.setCustomValidity(txt('请输入状态名','Enter a state name'));input.reportValidity();return;
+      }
+      const base=select.value;
+      const motion=base===pose(id)?entry(id)?.motion??config()[base]:{};
+      next.push({id,label,pose:base,motion});
+    }
+    if(setPlan(prefs.icon,next))finishEdit();
+  };
+  state=!embedded&&keys().includes(request.get('state'))?request.get('state'):initial();
   const systemReduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const remember=()=>{try{localStorage.setItem(storeKey,JSON.stringify(prefs));}catch{/* optional */}};
+  const remember=()=>{if(!embedded)try{localStorage.setItem(storeKey,JSON.stringify(prefs));}catch{}};
   const config=()=>prefs.motions[prefs.icon]||{};
   const format=(key,n)=>{
     const v=Number(n);
@@ -669,26 +815,30 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
     playId++;clearTimeout(playTimer);
   }
   function endUpdatePreview(){
-    if(prefs.icon!=='update'||state!=='success')return;
+    if(prefs.icon!=='update'||pose(state)!=='success'||custom())return;
     state='idle';refresh();
   }
   // Either size can be visible on a small screen. Both share a single preview state.
   for(const el of [hero,actual])el.addEventListener('living-update-complete',endUpdatePreview);
   function refresh(){
     const lang='zh-CN';
-    const scene=library[prefs.icon];
-    const caption=key=>scene.caption(key,lang);
-    $('play-error').hidden=!scene.states.includes('error');
-    $('play-ok').textContent=lang==='en'?'Play sequence':'演示流程';
-    stateGroup.style.setProperty('--count',scene.states.length);
+    const names=keys();
+    const currentPose=pose(state);
+    const summary=custom()?txt('自定义','Custom'):txt('自动','Auto');
+    $('edit-states').textContent=summary+txt(' · '+names.length+' 态　编辑',' · '+names.length+'   Edit');
+    $('play-error').hidden=!!custom()||!names.includes('error');
+    $('play-ok').hidden=names.length===1;
+    $('play-ok').textContent=txt('演示流程','Play sequence');
+    stateGroup.dataset.custom=String(!!custom());
+    stateGroup.style.setProperty('--count',names.length);
     if(stateGroup.dataset.icon!==prefs.icon){
       stateGroup.dataset.icon=prefs.icon;
-      stateGroup.replaceChildren(...scene.states.map(key=>{
+      stateGroup.replaceChildren(...names.map(key=>{
         const btn=document.createElement('button');
         btn.type='button';btn.dataset.state=key;
         btn.onclick=()=>{
           interrupt();
-          if(prefs.icon==='update'&&state==='success'&&key===state){
+          if(prefs.icon==='update'&&pose(state)==='success'&&key===state){
             hero.replayUpdate();actual.replayUpdate();return;
           }
           state=key;refresh();
@@ -700,12 +850,12 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
       btn.setAttribute('aria-pressed',String(btn.dataset.state===state));
       btn.textContent=caption(btn.dataset.state);
     }
-    const selected=library[prefs.icon], patch=config(), reduced=prefs.reduced;
+    const selected=library[prefs.icon], patch=currentMotion(), reduced=prefs.reduced;
     for(const [el,size] of [[hero,selected.id==='cloud'?205:Math.round(selected.size*5.8)],[actual,selected.size]]){
       el.label=caption(state);
       if(el.icon!==selected.id)el.icon=selected.id;
       if(el.size!==size)el.size=size;
-      if(el.state!==state)el.state=state;
+      if(el.state!==currentPose)el.state=currentPose;
       if(el.theme!==prefs.theme)el.theme=prefs.theme;
       if(el.reduced!==reduced)el.reduced=reduced;
       el.motion=patch;
@@ -726,8 +876,8 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
       if(preview.reduced!==reduced)preview.reduced=reduced;
     }
     $('edit-target').textContent=(lang==='en'?'Editing · ':'正在调节 · ')+caption(state);
-    const usable=state!=='disabled';
-    const params={...api.defaults(selected.id,state),...patch[state]};
+    const usable=currentPose!=='disabled';
+    const params={...api.defaults(selected.id,currentPose),...patch[currentPose]};
     for(const [key,[input,output]] of Object.entries(ranges)){
       input.value=params[key];output.value=format(key,params[key]);input.disabled=!usable;
     }
@@ -741,15 +891,12 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
   }
   function play(next){
     interrupt();
-    const id=playId,keys=library[prefs.icon].states;
-    if(!keys.includes(next))return;
-    const steps=keys.filter(key=>['idle','waiting','active'].includes(key));
-
-    steps.push(next);
+    const id=playId,names=keys();
+    const steps=custom()?names:[...names.filter(k=>['idle','waiting','active'].includes(k)),next];
     function advance(){
       if(id!==playId)return;
       state=steps.shift();refresh();
-      if(steps.length)playTimer=setTimeout(advance,state==='active'?1350:520);
+      if(steps.length)playTimer=setTimeout(advance,pose(state)==='active'?1350:custom()&&prefs.icon==='update'&&pose(state)==='success'?2450:620);
     }
     advance();
   }
@@ -762,10 +909,13 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
     const output=document.createElement('output');output.htmlFor=input.id;output.className='value';
     output.setAttribute('aria-live','off');
     input.addEventListener('input',()=>{
-      const motion=prefs.motions[prefs.icon]||={};
-      (motion[state]||={})[key]=Number(input.value);
-      output.value=format(key,input.value);hero.motion=motion;actual.motion=motion;
-      remember();
+      if(custom()){
+        entry(state).motion[key]=Number(input.value);savePlan();
+      }else{
+        const motion=prefs.motions[prefs.icon]||={};
+        (motion[state]||={})[key]=Number(input.value);remember();
+      }
+      output.value=format(key,input.value);hero.motion=currentMotion();actual.motion=currentMotion();
     });
     row.append(label,input,output);ranges[key]=[input,output];
     (['hoverLift','hoverScale','transitionMs'].includes(key)?$('extras'):$('ranges')).append(row);
@@ -779,21 +929,35 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
     preview.decorative=true;preview.icon=icon.id;preview.state=icon.defaultState;preview.size=icon.id==='cloud'?104:91;
     btn.querySelector('.sample').append(preview);
     btn.querySelector('strong').textContent=icon.en;btn.querySelector('.sub').textContent=icon.name+' · '+icon.verb;
-    btn.addEventListener('click',()=>{interrupt();prefs.icon=icon.id;state=icon.defaultState;refresh();remember();});
+    btn.addEventListener('click',()=>{interrupt();prefs.icon=icon.id;state=initial();refresh();remember();});
     cards.append(btn);
   }
   $('theme-switch').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{prefs.theme=btn.dataset.theme;theme();}));
   $('play-ok').addEventListener('click',()=>play('success'));
   $('play-error').addEventListener('click',()=>play('error'));
-  for(const el of [hero,actual])el.addEventListener('living-activate',()=>{interrupt();const keys=library[prefs.icon].states;state=keys[(keys.indexOf(state)+1)%keys.length];refresh();});
+  for(const el of [hero,actual])el.addEventListener('living-activate',()=>{interrupt();const names=keys();state=names[(names.indexOf(state)+1)%names.length];refresh();});
   const check=$('reduced');check.checked=prefs.reduced;
   check.addEventListener('change',()=>{prefs.reduced=check.checked;refresh();remember();});
   systemReduce.addEventListener('change',refresh);
-  $('reset').addEventListener('click',()=>{delete prefs.motions[prefs.icon];refresh();remember();announce('当前图标各状态已恢复预设');});
+  $('reset').addEventListener('click',()=>{
+    interrupt();
+    if(custom()){custom().forEach(row=>row.motion={});savePlan()}
+    else delete prefs.motions[prefs.icon];
+    refresh();remember();announce('当前图标各状态已恢复预设');});
   function snapshot(){
     const icon=library[prefs.icon];
-    return {version:api.version,icon:icon.id,state,label:icon.caption(state,'zh-CN'),theme:prefs.theme,size:icon.size,reduced:prefs.reduced,
-      states:icon.states,motion:Object.fromEntries(icon.states.map(key=>[key,{...api.defaults(icon.id,key),...(config()[key]||{})}]))};
+    const selected=pose(state);
+    const result={version:api.version,icon:icon.id,state:selected,label:caption(state),theme:prefs.theme,size:icon.size,reduced:prefs.reduced};
+    if(custom()){
+      result.selectedId=state;
+      result.scene=custom().map(row=>({...row,motion:{...api.defaults(icon.id,row.pose),...row.motion}}));
+      result.states=keys();
+      result.motion={[selected]:result.scene.find(row=>row.id===state).motion};
+    }else{
+      result.states=icon.states;
+      result.motion=Object.fromEntries(icon.states.map(key=>[key,{...api.defaults(icon.id,key),...(config()[key]||{})}]));
+    }
+    return result;
   }
   $('copy').addEventListener('click',async()=>{
     const source=JSON.stringify(snapshot(),null,2);
@@ -810,7 +974,23 @@ dialog::backdrop{background:#0008}dialog p{margin-bottom:8px;color:var(--muted)}
   $('export').addEventListener('click',()=>{
     const cfg=snapshot(), close='</'+'script>';
     const bg=cfg.theme==='dark'?'#191a1b':'#f5f5f3';
-    const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Icons · '+cfg.icon+'</title><style>body{display:grid;min-height:100vh;place-items:center;margin:0;background:'+bg+'}</style></head><body><living-icon id="preview"></living-icon><script>'+runtime+close+'<script>const {icon,state,theme,size,reduced,motion,label}= '+JSON.stringify(cfg).replaceAll('<','\\u003c')+';Object.assign(document.getElementById("preview"),{icon,state,theme,size,reduced,motion,label});'+close+'</body></html>';
+    const safe=JSON.stringify(cfg).replaceAll('<','\\u003c');
+    const start=`const cfg=${safe}, el=document.getElementById('preview');
+      const {icon,state,label,theme,size,reduced,motion}=cfg;
+      Object.assign(el,{icon,state,label,theme,size,reduced,motion});
+      if(cfg.scene){
+        const reflect=LivingIcons.bindScene(el,cfg.scene);
+        const group=document.getElementById('choices');
+        function show(id){
+          reflect(id);
+          for(const b of group.children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
+        }
+        for(const row of cfg.scene){
+          const b=document.createElement('button');b.dataset.id=row.id;b.textContent=row.label;b.onclick=()=>show(row.id);group.append(b);
+        }
+        show(cfg.selectedId);
+      }`;
+    const html='<!doctype html><html lang="'+langNow()+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Living Icons · '+cfg.icon+'</title><style>body{display:grid;place-items:center;align-content:center;min-height:100vh;gap:32px;margin:0;background:'+bg+';color-scheme:'+cfg.theme+';color:'+(cfg.theme==='dark'?'white':'black')+'}#choices{text-align:center;max-width:90vw}#choices:empty{display:none}button{background:none;color:inherit;opacity:.68;border:none;cursor:pointer;padding:10px;font:14px system-ui;overflow-wrap:anywhere;max-width:100%}button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}</style></head><body><living-icon id="preview"></living-icon><div id="choices"></div><script>'+runtime+close+'<script>'+start+close+'</body></html>';
     download('living-'+cfg.icon+'.html',html,'text/html');announce('已导出实际尺寸的可独立打开 HTML');
   });
   theme();

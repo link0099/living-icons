@@ -30,6 +30,17 @@ Start a new agent session and try:
 
 English and Simplified Chinese prompts are supported. To run Studio offline, open the bundled [`studio.html`](studio.html) in a browser.
 
+## Plan your own states
+
+In 1.5.0, choose the labels or the number of states, or describe the action and review a suggested set. Studio supports manual edits. To generate a standalone preview with Python 3, run the following in the skill directory.
+
+```sh
+python3 scripts/plan_states.py --icon heart --states "Not saved" "Saved" --lang en > plan.json
+python3 scripts/build_studio.py preview.html --plan plan.json
+```
+
+Use `--count 3` to request three slots or `--scene "Favorites sync with the server. Show submitting and retry on failure."` to infer states. See [state planning](references/integration.md#plan-a-scene) for review flags and existing-product guidance.
+
 ## Use it in an app
 
 Copy [`assets/living-icon.js`](assets/living-icon.js) next to your page. The same SVG component works in browsers and Electron without additional libraries.
