@@ -12,7 +12,7 @@ Start at the actual rendered size. Elevate motion only for meaningful feedback. 
 | Drop | Save | Surface tension | Stretch in flight, settle into a bead on save, flatten on impact after failure |
 | Bell | Notification | Inertia | Pivots at the hanging point, with an opposing clapper. Settle upright on completion and catch at an angle on failure |
 | Lock | Security | Mechanical latch | Lifts and opens the shackle, leaves it open on unlock |
-| Circular arrows | Update | Circulation | Spins during update, slowly stops on exit |
+| Circular arrows | Update | Circulation | On success, finish the turn and dissolve both arrows. Draw a matching check in their place, hold briefly, then fade back to the arrows. Only demos return to Available |
 
 ## Paperball cloud baseline
 

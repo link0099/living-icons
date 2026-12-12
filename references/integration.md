@@ -1,4 +1,4 @@
-# Living Icons 1.4.1 API
+# Living Icons 1.4.2 API
 
 Use the dependency-free SVG Web Component at `assets/living-icon.js`. Copy it verbatim alongside the app importing it. The studio and its exported single-file HTML embed this same runtime. No remote scripts or fonts are required.
 
@@ -77,3 +77,21 @@ reflectFavorite(isFavorite ? 'on' : 'off');
 ```
 
 The binding accepts any number of named conditions. Unsupported names throw before changing the displayed icon. A shared pose is suitable only when labels can convey the difference. Add a dedicated motion when the behavior must look different.
+
+## Update completion
+
+Entering `update` / `success` plays the confirmation once. The element emits `living-update-complete` when the gesture finishes. Reduced motion shows the check briefly without rotation or drawing. Disconnecting or leaving the viewport pauses the clock. A change of icon or state cancels the sequence. Call `replayUpdate()` only for an explicit repeat request while still in this state.
+
+A self-contained demo can reset its own selection after the gesture:
+
+```js
+const preview = document.querySelector('living-icon[icon="update"]');
+preview.addEventListener('living-update-complete', () => {
+  if (preview.icon === 'update' && preview.state === 'success') {
+    preview.state = 'idle';
+    preview.label = '可更新';
+  }
+});
+```
+
+Use the host application's real update result in a product. The animation event only signals the end of visual feedback.

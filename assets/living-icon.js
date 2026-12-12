@@ -1,9 +1,9 @@
-/* Living Icons 1.4.1 · SVG Web Component · no runtime dependencies. */
+/* Living Icons 1.4.2 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.1';
+  const VERSION = '1.4.2';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -95,7 +95,9 @@
       body:'<rect x="20" y="20" width="60" height="60" rx="22" fill="#a5c8e8" opacity=".22"/>'+
         group('rotor',stroke('M26 48A24 24 0 0 1 67 31L75 40M75 40V25M75 40H60','var(--update-top)',7)+
           stroke('M74 52A24 24 0 0 1 33 69L25 60M25 60V75M25 60H40','var(--update-bottom)',7))+
-        co(50,50,6,'fill="#8cb2dc"'),
+        group('hub',co(50,50,6,'fill="#8cb2dc"'))+
+        '<defs><linearGradient id="completion" x1="0" y1="1" x2="1" y2="0"><stop stop-color="var(--update-top)"/><stop offset="1" stop-color="var(--update-bottom)"/></linearGradient></defs>'+
+        group('confirmation',p('M31 50L44 63L70 37','fill="none" stroke="url(#completion)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"'),'opacity="0"'),
       motion:{idle:[0,.24,.7,0,4.6],active:[0,.4,1,0,1.65]}},
   };
   // Physical offsets (x,y,angle,width delta,height delta), relative to the idle drawing.
@@ -191,6 +193,15 @@
     #uid = 'living-'+(++nextId);
     #art; #parts; #hit; #visual; #tip; #svg; #artMarkup; #root;
     #target={}; #values={}; #weights={}; #motion={}; #last=0; #phase=0; #angle=0; #counter=0; #weather=0; #pop=1; #seen;
+    #completion;
+    // Called explicitly only when the user requests another demonstration.
+    replayUpdate(){
+      if(this.icon!=='update'||this.state!=='success'||!this.isConnected)return;
+      const start=this.#angle;
+      const turn=360-start;
+      this.#completion={time:0,start,turn:turn<140?turn+360:turn};
+      wake();
+    }
     #click = (event)=> {
       if (!this.action || this.state==='disabled' || this.decorative) return;
       this.dispatchEvent(new CustomEvent('living-activate',{bubbles:true,composed:true,detail:{icon:this.icon,state:this.state,source:event.detail===0?'keyboard':'pointer'}}));
@@ -276,7 +287,8 @@
         this.#parts=Object.fromEntries([...this.#svg.querySelectorAll('[data-part], [data-art]')].map(n=>[n.getAttribute('data-art')||n.dataset.part,n]));
         if(cloud)this.#parts.body=this.#svg.querySelector('[data-part=body]');
         this.refreshPalette();
-        this.#seen=undefined;this.#weights={};
+        this.#seen=undefined;this.#weights={};this.#completion=null;
+        if(!cloud)this.#angle=0;
       } else this.refreshPalette();
       this.#makeHit();
       const hit=this.#hit, name=this.label;
@@ -295,7 +307,9 @@
       this.#target={...defaults(this.icon,state),...this.#motion[state]};
       if(this.#seen!==state){
         const changed=this.#seen!==undefined;
-        if(state==='success')this.#pop=changed?0:1;
+        if(state==='success')this.#pop=changed&&this.icon!=='update'?0:1;
+        if(this.icon==='update'&&state==='success')this.replayUpdate();
+        else this.#completion=null;
         this.#seen=state;
       }
       this.#applyHover(this.#target);
@@ -386,9 +400,38 @@
         n.shackle.setAttribute('transform','translate(0 '+(-lift)+') rotate('+(-done*18)+' 31 42)');
       }
       if(n.rotor){
-        this.#angle=(this.#angle+(reduced?0:dt*busy*360/Math.max(.6,m.period)))%360;
+        const run=this.#completion;
+        let arrows=1,mark=0,ink=1;
+        if(run){
+          // The icon's own clock pauses when hidden. No timeout can reach a different icon.
+          run.time+=dt;
+          const t=run.time;
+          const ease=v=>{const u=clamp(v);return u*u*(3-2*u)};
+          if(reduced){
+            arrows=0;mark=1;
+          }else{
+            this.#angle=(run.start+run.turn*ease(t/.96))%360;
+            arrows=1-ease((t-.78)/.19)+ease((t-2.12)/.25);
+            ink=ease((t-.97)/.36);
+            mark=ease((t-.97)/.08)*(1-ease((t-1.92)/.20));
+          }
+          if(t>=(reduced?1.35:2.37)){
+            this.#completion=null;this.#angle=0;
+            arrows=1;mark=0;
+          }
+        }else if(!reduced){
+          this.#angle=(this.#angle+dt*busy*360/Math.max(.6,m.period))%360;
+        }
         const offset=reduced?45*busy:this.#angle;
-        n.rotor.setAttribute('transform','rotate('+(offset+25*waiting-38*error)+' 50 50)');
+        const scale=.78+.22*arrows;
+        n.rotor.setAttribute('transform',`translate(50 50) rotate(${offset+25*waiting-38*error}) scale(${scale}) translate(-50 -50)`);
+        n.rotor.setAttribute('opacity',arrows);
+        n.hub.setAttribute('opacity',arrows);
+        n.confirmation.setAttribute('opacity',mark);
+        n.confirmation.firstElementChild.setAttribute('stroke-dashoffset',1-ink);
+        // Inform preview hosts only. The runtime never changes a product's state.
+        if(run&&!this.#completion)this.dispatchEvent(new CustomEvent('living-update-complete'));
+        if(this.#completion)return true;
       }
       return !reduced&&(fading||moving||rhythmic||popOn||Math.abs(impulse)>.001);
     }
