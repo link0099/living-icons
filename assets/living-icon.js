@@ -43,7 +43,7 @@
   }
   const art = {
     cloud: {name:'云同步', en:'Living Cloud', material:'冰蓝 / 柔雾', verb:'浮力与极光', size:84, palette:'blue', box:'0 0 160 125', pivot:[80,60],
-      detail:['所有灵感已云同步','等待同步…','正在同步灵感…','所有灵感已云同步','灵感同步失败','云同步不可用'],
+      detail:['已同步','等待同步…','正在同步…','已同步','同步失败','云同步不可用'],
       body:cloudSvg,
       motion:{idle:[3,5,3,0,6],waiting:[.5,1.2,1.7,0,6],active:[.6,2.1,4,0,2.8],success:[3,5,3,0,6],error:[0,1.008,1.8,0,6]}},
     bulb: {name:'灵感灯', en:'Living Bulb', material:'浅琥珀 / 暖光', verb:'呼吸与发光', size:24, palette:'honey',

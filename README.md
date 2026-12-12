@@ -48,7 +48,7 @@ Copy [`assets/living-icon.js`](assets/living-icon.js) next to your page. The sam
 ```html
 <script src="./living-icon.js" defer></script>
 <living-icon icon="cloud" state="success" size="84" theme="auto"
-  label="All notes are synced"></living-icon>
+  label="Synced"></living-icon>
 ```
 
 Choose states for the task. A heart toggles between two poses. Cloud sync has four. The [scene API](references/integration.md#scenario-specific-states) maps your own status names to motions. Set `state` from the actual result, and pass localized tooltip and screen-reader text through `label`. Hover and focus don’t change the business state. If a retry is available, enable `action` and handle `living-activate` in your app. The icon never starts or completes the operation itself.

@@ -54,9 +54,9 @@ Copy `LivingIcon.jsx` and `living-icon.js` into the same directory. The adapter 
 ```jsx
 import {LivingIcon} from './LivingIcon.jsx';
 
-<LivingIcon icon="mail" state={deliveryState} size={24}
-  label={deliveryState === 'error' ? '投递失败，重试' : undefined}
-  onActivate={deliveryState === 'error' ? retryDelivery : undefined} />
+<LivingIcon icon="mail" state={sendState} size={24}
+  label={sendState === 'error' ? '发送失败，重试' : undefined}
+  onActivate={sendState === 'error' ? retrySend : undefined} />
 ```
 
 For native apps and WeChat Mini Programs, use the skill for design and export parameters as a reference. The bundled browser runtime requires Web Components, DOM and SVG, and is not a drop-in native library.

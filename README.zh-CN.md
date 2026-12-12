@@ -4,7 +4,7 @@
 
 **形态极简，运动有生命。**
 
-Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。状态由使用场景决定。本地收藏只需要两态，云同步需要四态。可按产品需要[映射自定义状态](references/integration.md#scenario-specific-states)。
+Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。状态由使用场景决定。在内置示例中，本地收藏有两种状态，云同步有四种。可按产品需要[映射自定义状态](references/integration.md#scenario-specific-states)。
 
 一套设计、调试和接入状态动效图标的 Agent Skill，附带无额外依赖的 Web Component。云朵漂浮，铃铛摆动，纸飞机滑翔。让每种动作传达真实状态，界面布局保持不变。
 

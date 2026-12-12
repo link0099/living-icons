@@ -1,10 +1,10 @@
 ---
 name: living-icons
-description: Design, prototype, tune, and integrate organic animated UI icons and state indicators with restrained physical motion. Use for LivingCloud, Living Icons, Paperball-style microinteractions, stateful SVG or Web Components, and interactive previews for hover, waiting, success, error, or disabled states. Infer task-specific state counts or follow the user’s state names and order. 支持中文与英文提示、自定义状态数量和按场景推断。
+description: Design, prototype, tune, and integrate organic animated UI icons and state indicators with restrained physical motion. Use for Living Icons, Living Minimalism, animated sync indicators, stateful SVG or Web Components, and interactive motion previews. Infer task-specific state counts or follow the user’s state names and order. 支持中文与英文提示、自定义状态数量和按场景推断。
 ---
 # Living Icons · 1.5.0
 
-Minimal in form, alive in motion. Let each recognizable object communicate its own function and state through its physical behavior. Keep the host UI intact.
+Living Icons is an original icon system by Link. Minimal in form, alive in motion. Each object communicates its function and state through its own physical behavior. Keep the host UI intact.
 
 ## Living Minimalism
 
@@ -19,7 +19,7 @@ Use the reference order **minimal form → organic soft skeuomorphism → natura
 
 ## Express state through the object
 
-Preserve the object's internal layout. For writing, hold the sheet, fold and earlier lines still. Extend and retract only the final line from its left edge with unchanged spacing, weight and end caps. Animate its silhouette, material and moving parts continuously from the current pose. Use secondary elements only if they belong physically to the object and share its lighting, weight and timing. Keep generic status badges, punctuation and overlaid checks out of the artwork. For the Update preset only, finish the rotation, let the arrows recede and draw a brief, centered check with the same stroke and material before restoring the arrows. Only preview hosts return to Available automatically. Preserve real update status in products. Preserve accessible names and host feedback. Inspect still frames in reduced motion and at actual size.
+Preserve the object's internal layout. When the document icon shows editing, hold the sheet, fold and earlier lines still. Extend and retract only the final line from its left edge with unchanged spacing, weight and end caps. Animate its silhouette, material and moving parts continuously from the current pose. Use secondary elements only if they belong physically to the object and share its lighting, weight and timing. Keep generic status badges, punctuation and overlaid checks out of the artwork. For the Update preset only, finish the rotation, let the arrows recede and draw a brief, centered check with the same stroke and material before restoring the arrows. Only preview hosts return to Available automatically. Preserve real update status in products. Preserve accessible names and host feedback. Inspect still frames in reduced motion and at actual size.
 
 ## Start with the real UI
 
@@ -39,9 +39,9 @@ Check on the actual intended footprint, in light and dark, at rest and during ho
 
 ## 中文快速指南
 
-Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。先确认使用场景，再逐项列出真实状态和转换条件。状态数量不限，不给每个图标套六态。用户指定名称时保留名称和顺序，只给数量时按数量规划，包含单态和超过六态。未指定时从真实行为推断，线索不足先用单一常态。建议和待命名项标为待确认。示例命令见[状态规划](references/integration.md#plan-a-scene)。预览、演示与导出只保留本场景的状态。稿件编辑时固定纸张、折角和前两行，仅让末行沿原有排版伸缩。
+Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。先确认使用场景，再逐项列出真实状态和转换条件。状态数量不限，不给每个图标套六态。用户指定名称时保留名称和顺序，只给数量时按数量规划，包含单态和超过六态。未指定时从真实行为推断，线索不足先用单一常态。建议和待命名项标为待确认。示例命令见[状态规划](references/integration.md#plan-a-scene)。预览、演示与导出只保留本场景的状态。文档图标进入编辑状态时，纸张、折角和前两行保持稳定，仅让末行沿原有排版伸缩。
 
-状态由主体自身的形变、材质和部件运动表达。禁止外挂角标和叠加通用状态符号。更新图标完成时，双箭头转完让位，中央以同材质描出短暂的对勾，再淡出并恢复双箭头。只有演示页面自动回到「可更新」，产品以真实更新结果为准。辅助元素必须与主体同风格、有物理联系。云同步失败复用纸团冷灰雨云，铃铛完成时回摆收稳。保留文字提示和无障碍名称。
+状态由主体自身的形变、材质和部件运动表达。禁止外挂角标和叠加通用状态符号。更新图标完成时，双箭头转完让位，中央以同材质描出短暂的对勾，再淡出并恢复双箭头。只有演示页面自动回到「可更新」，产品以真实更新结果为准。辅助元素必须与主体同风格、有物理联系。同步失败时，云层转为冷灰色，落下细雨。提醒处理完毕，铃铛回摆收稳。保留文字提示和无障碍名称。
 
 1. 先看现有界面、实际像素尺寸、深浅主题和真实业务状态。没有基线时标注假设，不把概念稿说成已验收。
 2. 用一眼可认的轮廓和轻拟物材质。让云漂浮、铃铛摆动、纸飞机滑翔，避免套用同一段动效。
