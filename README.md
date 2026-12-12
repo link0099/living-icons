@@ -1,6 +1,6 @@
 # Living Icons
 
-[简体中文](README.zh-CN.md) · [Interactive demo](https://link0099.github.io/projects/living-icons/) · [Open Studio](https://link0099.github.io/projects/living-icons/studio.html)
+[简体中文](README.zh-CN.md) · [Interactive demo](https://link0099.github.io/living-icons/) · [Open Studio](https://link0099.github.io/living-icons/studio.html)
 
 **Minimal in form. Alive in motion.**
 
@@ -8,7 +8,7 @@ Living Icons expresses Living Minimalism, an original design language by Link.
 
 An Agent Skill and a dependency-free Web Component for UI status icons. A sync cloud drifts, a notification bell swings, and a paper plane glides. Each moves like the object it depicts, and the motion changes with the app’s real state.
 
-**Try it first:** open [Studio](https://link0099.github.io/projects/living-icons/studio.html), select the cloud, then switch between **Queued**, **Syncing**, **Synced**, and **Sync failed**. Compare the actual-size and enlarged views, tune the motion, and export a preset as JSON, standalone HTML, or Web Component source.
+**Try it first:** open [Studio](https://link0099.github.io/living-icons/studio.html), select the cloud, then switch between **Queued**, **Syncing**, **Synced**, and **Sync failed**. Compare the actual-size and enlarged views, tune the motion, and export a preset as JSON, standalone HTML, or Web Component source.
 
 ## Use it with an agent
 

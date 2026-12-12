@@ -1,6 +1,6 @@
 # Living Icons
 
-[English](README.md) · [交互演示](https://link0099.github.io/projects/living-icons/) · [打开调参台](https://link0099.github.io/projects/living-icons/studio.html)
+[English](README.md) · [交互演示](https://link0099.github.io/living-icons/) · [打开调参台](https://link0099.github.io/living-icons/studio.html)
 
 **形态极简，运动有生命。**
 
@@ -10,7 +10,7 @@ Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。�
 
 ## 先试一下
 
-打开[调参台](https://link0099.github.io/projects/living-icons/studio.html)，选中云朵，切换已同步、等待同步、同步中和同步失败。对照原尺寸和放大效果，调整位移、伸缩、倾斜、周期和悬停反馈，可导出 JSON、独立 HTML 或 Web Component 源码。离线可以直接用浏览器打开 [`studio.html`](studio.html)。
+打开[调参台](https://link0099.github.io/living-icons/studio.html)，选中云朵，切换已同步、等待同步、同步中和同步失败。对照原尺寸和放大效果，调整位移、伸缩、倾斜、周期和悬停反馈，可导出 JSON、独立 HTML 或 Web Component 源码。离线可以直接用浏览器打开 [`studio.html`](studio.html)。
 
 ## 交给 Agent
 
