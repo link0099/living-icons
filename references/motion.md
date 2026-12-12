@@ -6,7 +6,7 @@ Start at the actual rendered size. Elevate motion only for meaningful feedback. 
 |---|---|---|---|
 | Cloud | Sync | Buoyancy and soft aurora | Relaxed two-axis drift when synced, traveling light during sync, queue dots and rain |
 | Bulb | Inspiration | Light and energy | Warm rays brighten without rotating the bulb |
-| Paper | Draft | Flexible sheet | The fold moves slightly, with a cursor during editing |
+| Paper | Draft | Flexible sheet | Hold the sheet and fold still. On the third baseline, extend the last stroke from its fixed left margin and ease back. Keep the first two lines and all stroke widths unchanged |
 | Paper plane | Delivery | Directed flight | Glides diagonally with a restrained trace |
 | Heart | Favorite | Soft elasticity | Brief double beat |
 | Drop | Save | Surface tension | Stretch in flight, settle into a bead on save, flatten on impact after failure |

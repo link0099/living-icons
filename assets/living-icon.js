@@ -1,9 +1,9 @@
-/* Living Icons 1.4.0 · SVG Web Component · no runtime dependencies. */
+/* Living Icons 1.4.1 · SVG Web Component · no runtime dependencies. */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || !window.customElements) return;
   if (customElements.get('living-icon')) return;
-  const VERSION = '1.4.0';
+  const VERSION = '1.4.1';
   const states = Object.freeze(['idle', 'waiting', 'active', 'success', 'error', 'disabled']);
   const stateText = Object.freeze({idle:'就绪',waiting:'等待中',active:'处理中',success:'已完成',error:'失败',disabled:'不可用'});
   const numeric = Object.freeze({
@@ -25,6 +25,22 @@
   const group = (part, markup, extra='') => '<g data-part="'+part+'" '+extra+'>'+markup+'</g>';
   const co = (x,y,r,attrs='') => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>';
   const cloudSvg = "<defs>\n    <radialGradient id=\"base\" cx=\".34\" cy=\".22\" r=\".95\"><stop stop-color=\"var(--high)\"/><stop offset=\".48\" stop-color=\"var(--mid)\"/><stop offset=\"1\" stop-color=\"var(--low)\"/></radialGradient>\n    <radialGradient id=\"blue\"><stop stop-color=\"var(--blue)\" stop-opacity=\".98\"/><stop offset=\".35\" stop-color=\"var(--blue)\" stop-opacity=\".85\"/><stop offset=\".7\" stop-color=\"var(--blue)\" stop-opacity=\".32\"/><stop offset=\"1\" stop-color=\"var(--blue)\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"white\"><stop stop-color=\"var(--high)\"/><stop offset=\".35\" stop-color=\"var(--high)\" stop-opacity=\".85\"/><stop offset=\".7\" stop-color=\"var(--high)\" stop-opacity=\".3\"/><stop offset=\"1\" stop-color=\"var(--high)\" stop-opacity=\"0\"/></radialGradient>\n    <radialGradient id=\"cyan\"><stop stop-color=\"#a8d5f3\" stop-opacity=\".85\"/><stop offset=\".5\" stop-color=\"#a8d5f3\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#a8d5f3\" stop-opacity=\"0\"/></radialGradient>\n    <clipPath id=\"clip\"><path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\"/></clipPath>\n    <filter id=\"soft\" x=\"-100%\" y=\"-100%\" width=\"300%\" height=\"300%\"><feGaussianBlur stdDeviation=\"3.5\"/></filter>\n    <linearGradient id=\"fade\" gradientUnits=\"userSpaceOnUse\" x1=\"0\" x2=\"160\"><stop stop-color=\"white\" stop-opacity=\".12\"/><stop offset=\".2\" stop-color=\"white\" stop-opacity=\".45\"/><stop offset=\".45\" stop-color=\"white\"/></linearGradient>\n    <mask id=\"mask\" x=\"-40\" y=\"-40\" width=\"240\" height=\"205\" maskUnits=\"userSpaceOnUse\" style=\"mask-type:alpha\"><rect x=\"-40\" y=\"-40\" width=\"240\" height=\"205\" fill=\"url(#fade)\"/></mask>\n  </defs><g mask=\"url(#mask)\"><g id=\"body\"><g id=\"material\">\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" transform=\"translate(0 2)\" fill=\"var(--edge)\" opacity=\"var(--shadow)\" filter=\"url(#soft)\"/>\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" fill=\"url(#base)\"/><g clip-path=\"url(#clip)\">\n    <ellipse cx=\"69\" cy=\"24\" rx=\"77\" ry=\"59\" fill=\"url(#blue)\"/>\n    <ellipse cx=\"88\" cy=\"104\" rx=\"76\" ry=\"55\" fill=\"url(#white)\"/>\n    <ellipse cx=\"27\" cy=\"64\" rx=\"50\" ry=\"64\" fill=\"url(#cyan)\"/>\n    <g id=\"aurora\" opacity=\"0\"><ellipse cx=\"80\" cy=\"18\" rx=\"82\" ry=\"58\" fill=\"url(#blue)\"/>\n    <ellipse cx=\"80\" cy=\"103\" rx=\"82\" ry=\"59\" fill=\"url(#white)\"/>\n    <ellipse cx=\"25\" cy=\"60\" rx=\"57\" ry=\"68\" fill=\"url(#cyan)\"/>\n    <g id=\"reverse\"><ellipse cx=\"132\" cy=\"55\" rx=\"45\" ry=\"66\" fill=\"url(#white)\"/></g></g></g>\n    <path d=\"M23 70C12 49 33 34 49 39C43 16 78 8 91 32C117 19 139 41 128 60C150 79 127 103 106 92C94 110 67 101 60 88C41 100 21 87 23 70Z\" fill=\"none\" stroke=\"var(--edge)\" stroke-opacity=\"var(--edge-alpha)\" stroke-width=\".65\"/>\n  </g></g><g id=\"queue\" opacity=\"0\" fill=\"var(--dot)\">\n    <circle cx=\"68\" cy=\"110\" r=\"2.1\"/><circle cx=\"80\" cy=\"110\" r=\"2.1\"/><circle cx=\"92\" cy=\"110\" r=\"2.1\"/>\n  </g><g id=\"rain\" opacity=\"0\" stroke=\"#91acd6\" stroke-width=\"1.5\" stroke-linecap=\"round\">\n    <path d=\"M58 95l-2 7\"/><path d=\"M80 100l-2 8\"/><path d=\"M104 96l-2 7\"/>\n  </g></g>";
+  // These are example product flows. Hosts may bind their own vocabulary to the same poses.
+  const scenes={
+    cloud:{success:['已同步','Synced'],waiting:['等待同步','Queued'],active:['同步中','Syncing'],error:['同步失败','Sync failed']},
+    bulb:{idle:['未点亮','Unlit'],success:['已点亮','Lit']},
+    paper:{idle:['草稿','Draft'],active:['编辑中','Editing'],success:['已定稿','Final']},
+    mail:{idle:['待投递','Ready'],waiting:['排队中','Queued'],active:['投递中','Sending'],success:['已投递','Sent'],error:['投递失败','Failed']},
+    heart:{idle:['未收藏','Not saved'],success:['已收藏','Saved']},
+    drop:{active:['保存中','Saving'],success:['已保存','Saved'],error:['保存失败','Save failed']},
+    bell:{idle:['静候','Quiet'],active:['响铃','Ringing'],success:['已处理','Dismissed']},
+    lock:{idle:['已锁定','Locked'],success:['已解锁','Unlocked']},
+    update:{idle:['可更新','Available'],active:['更新中','Updating'],success:['已更新','Updated'],error:['更新失败','Failed']}
+  };
+  function sceneFor(id){
+    const scene=scenes[id];
+    return Object.freeze({states:Object.freeze(Object.keys(scene)),caption:(key,lang='en')=>scene[key]?.[lang==='zh-CN'?0:1]});
+  }
   const art = {
     cloud: {name:'云同步', en:'Living Cloud', material:'冰蓝 / 柔雾', verb:'浮力与极光', size:84, palette:'blue', box:'0 0 160 125', pivot:[80,60],
       detail:['所有灵感已云同步','等待同步…','正在同步灵感…','所有灵感已云同步','灵感同步失败','云同步不可用'],
@@ -37,12 +53,12 @@
         stroke('M43 71V52L37 46M57 71V52L63 46','#d9a247',2)+
         group('rays',stroke('M50 3V9M10 27L16 31M84 31L90 27M9 54H15M85 54H91','#e7b35c',3)),
       motion:{idle:[.1,.35,1,0,4.2],active:[0,.65,2,0,1.55]}},
-    paper: {name:'稿件', en:'Living Paper', material:'灰蓝 / 折角纸', verb:'轻柔形变', size:24, palette:'slate',
+    paper: {name:'稿件', en:'Living Paper', material:'灰蓝 / 折角纸', verb:'末行书写', size:24, palette:'slate',
       detail:['稿件就绪','等待编辑','正在编辑稿件','稿件编辑已完成','稿件处理失败','稿件不可用'],
       body:p('M25 16Q25 11 31 11H59L77 30V83Q77 89 70 89H30Q23 89 23 82Z','fill="url(#fill)" stroke="#a3b0c5" stroke-opacity=".5"')+
-        group('fold',tone('M59 11V25Q59 31 66 31H77','#aebed5'))+
-        stroke('M35 44H64M35 54H64M35 64H52','#8296b3',4)+group('cursor',stroke('M64 62V75','#567fd1',3)),
-      motion:{idle:[.12,.35,1,.4,4.8],active:[.2,.95,2,2,2.2]}},
+        tone('M59 11V25Q59 31 66 31H77','#aebed5')+
+        stroke('M35 44H64M35 54H64','#8296b3',4)+group('lastLine',stroke('M35 64H52','#8296b3',4)),
+      motion:{idle:[0,0,0,0,4.8],active:[0,0,0,0,2.6]}},
     mail: {name:'投递', en:'Living Mail', material:'天蓝 / 三面折纸', verb:'展翼与飞行', size:24, palette:'blue',
       detail:['可以投递','排队投递','正在投递','投递成功','投递失败','投递不可用'],
       body:contour('M12 45L87 16L64 84L47 60Z')+
@@ -86,7 +102,7 @@
   // Each row contains the waiting, working, settled and interrupted poses.
   const poses={
     bulb:[[0,4,0,-.08,-.08],[0,-2,0,.02,.04],[0,-3,0,.08,.06],[0,6,-14,-.05,-.09]],
-    paper:[[-2,2,-6,0,-.04],[1,0,3,0,0],[0,0,0,.06,.04],[1,5,9,-.08,-.14]],
+    paper:[[-2,2,-6,0,-.04],[0,0,0,0,0],[0,0,0,0,0],[1,5,9,-.08,-.14]],
     mail:[[-6,5,10,-.12,-.12],[0,0,-6,0,0],[7,-7,0,-.15,-.15],[0,9,64,-.09,-.09]],
     heart:[[0,3,0,-.16,-.12],[0,-1,0,.03,.06],[0,-2,0,.13,.13],[0,9,-13,-.02,-.25]],
     drop:[[0,-5,0,-.23,-.09],[0,0,0,-.11,.06],[0,9,0,.21,-.23],[3,17,14,.31,-.54]],
@@ -319,7 +335,7 @@
       if(reduced)this.#pop=1;
       const popOn=s==='success'&&this.#pop<1&&!reduced;
       if(popOn)this.#pop=clamp(this.#pop+dt/.48);
-      const impulse=popOn?Math.sin(this.#pop*Math.PI*2)*Math.pow(1-this.#pop,2):0;
+      const impulse=popOn&&k!=='paper'?Math.sin(this.#pop*Math.PI*2)*Math.pow(1-this.#pop,2):0;
       const beat=k==='heart'?Math.max(0,wave)*Math.max(0,Math.cos(phase*2-.9)+.55)/1.55:wave;
       const flight = k==='mail'?Math.sin(phase-.75):wave;
       const mailwave=reduced?0:(k==='mail'?wave*(1-busy)+flight*busy:wave);
@@ -328,10 +344,12 @@
       const deform=(reduced?0:beat)*m.stretch/100;
       const lean=(reduced?0:(k==='bell'?wave*(.7+.3*Math.cos(2*phase)):Math.sin(phase+1.05))*m.tilt);
       const pose=poses[k],done=w.success;
+      // Make the unlit lamp and unfavourited heart legible even without animation.
+      const rest=(k==='bulb'||k==='heart')?w.idle:0;
       const blend=i=>pose ? waiting*pose[0][i]+busy*pose[1][i]+done*pose[2][i]+error*pose[3][i] : 0;
       const angle=lean+blend(2)+(k==='bell'?impulse*16:0);
-      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
-      n.body.setAttribute('opacity',(1-disabled*.48).toFixed(4));
+      n.body.setAttribute('transform','translate('+(shiftX*px+blend(0)).toFixed(4)+' '+(shiftY*px+blend(1)+disabled*5).toFixed(4)+') translate('+cx+' '+cy+') rotate('+angle.toFixed(4)+') scale('+(1+blend(3)-rest*.1-disabled*.1-deform+(isCloud?0:impulse*.05)).toFixed(5)+' '+(1+blend(4)-rest*.1-disabled*.16+deform+(isCloud?0:impulse*.05)).toFixed(5)+') translate('+(-cx)+' '+(-cy)+')');
+      n.body.setAttribute('opacity',(1-disabled*.48-rest*.38).toFixed(4));
       n.body.style.filter=disabled||(!isCloud&&error)?'saturate('+(1-.65*error-.7*disabled)+')':'';
       if(isCloud){
         if(!reduced)this.#weather=(this.#weather+dt)%9;
@@ -354,9 +372,13 @@
           drop.setAttribute('transform','translate(0 '+(reduced?0:-5+18*f)+')');
         });
       }
-      if(n.rays)n.rays.setAttribute('opacity',.36*w.idle+done+busy*(reduced?.8:.7+.29*wave));
-      if(n.fold)n.fold.setAttribute('transform','translate(59 11) skewY('+(wave*busy*9+waiting*14+error*32)+') scale('+(1-.32*done)+') translate(-59 -11)');
-      if(n.cursor)n.cursor.setAttribute('opacity',.53*w.idle+busy*(reduced?1:.55+.45*wave));
+      if(n.rays)n.rays.setAttribute('opacity',done+busy*(reduced?.8:.7+.29*wave));
+      if(n.lastLine){
+        // Keep the baseline and cap radius fixed. Only the right endpoint moves.
+        const progress=reduced?.3:.5-.5*Math.cos(phase);
+        const end=52+busy*(43+21*progress-52)+12*done;
+        n.lastLine.firstElementChild.setAttribute('d','M35 64H'+end.toFixed(3));
+      }
       if(n.trail)n.trail.setAttribute('opacity',.32*w.idle+done+busy*(reduced?1:.72+.28*wave));
       if(n.clapper)n.clapper.setAttribute('transform','translate('+(-wave*busy*10+8*waiting-13*error-12*impulse)+' '+(-5*done-3*error)+')');
       if(n.shackle){
@@ -373,8 +395,21 @@
   }
   const api = Object.freeze({
     version:VERSION, states, stateText, limits:numeric,
+    // Bind any number of named business states to physical poses and accessible copy.
+    bindScene(element, mapping){
+      const entries=new Map(Object.entries(mapping).map(([name,{pose,label}])=>{
+        if(!states.includes(pose)||typeof label!=='string'||!label.trim())throw new TypeError('Invalid scene entry: '+name);
+        return [name,{pose,label}];
+      }));
+      return name=>{
+        const entry=entries.get(name);
+        if(!entry)throw new RangeError('Unknown state: '+name);
+        element.label=entry.label;
+        element.state=entry.pose;
+      };
+    },
     catalog:Object.freeze(Object.entries(art).map(([id,a])=>Object.freeze({
-      id,name:a.name,en:a.en,material:a.material,verb:a.verb,size:a.size,defaultState:a.defaultState||(id==='cloud'?'success':'idle'),
+      id,...sceneFor(id),name:a.name,en:a.en,material:a.material,verb:a.verb,size:a.size,defaultState:a.defaultState||(id==='cloud'?'success':'idle'),
       labels:Object.freeze(Object.fromEntries(states.map((key,i)=>[key,a.detail[i]])))
     }))),
     defaults(icon,state){return defaults(hasIcon(icon)?icon:'cloud',states.includes(state)?state:'idle');},

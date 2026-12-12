@@ -2,7 +2,7 @@
 name: living-icons
 description: Design, prototype, tune, and integrate organic animated UI icons and state indicators with restrained physical motion. Use for LivingCloud, Living Icons, Paperball-style microinteractions, stateful SVG or Web Components, and interactive previews for hover, waiting, success, error, or disabled states. 支持中文与英文提示。
 ---
-# Living Icons · 1.4.0
+# Living Icons · 1.4.1
 
 Minimal in form, alive in motion. Let each recognizable object communicate its own function and state through its physical behavior. Keep the host UI intact.
 
@@ -12,7 +12,9 @@ Use the reference order **minimal form → organic soft skeuomorphism → natura
 
 ## Express state through the object
 
-Sketch the object's resting, working, settled and interrupted poses first. Animate its silhouette, material and moving parts continuously from the current pose. Use secondary elements only if they belong physically to the object and share its lighting, weight and timing. Never attach generic status badges or draw checks, exclamation marks, crosses or slashes over the artwork. Preserve accessible names and host feedback. Inspect still frames in reduced motion and at actual size.
+Start with a single concrete product action. List only the real conditions, transitions and labels the host exposes. A static or two-state control is valid. Never require a fixed number of states. Collection names and engine poses are examples, not a business contract. Use the selected preset's states and caption in previews, demos and exports. For product-specific names, use bindScene or a native equivalent. Design new motion when a real condition needs its own visual behavior.
+
+Preserve the object's internal layout. For writing, hold the sheet, fold and earlier lines still. Extend and retract only the final line from its left edge with unchanged spacing, weight and end caps. Animate its silhouette, material and moving parts continuously from the current pose. Use secondary elements only if they belong physically to the object and share its lighting, weight and timing. Never attach generic status badges or draw checks, exclamation marks, crosses or slashes over the artwork. Preserve accessible names and host feedback. Inspect still frames in reduced motion and at actual size.
 
 ## Start with the real UI
 
@@ -28,9 +30,11 @@ Sketch the object's resting, working, settled and interrupted poses first. Anima
 
 ## Review the behavior
 
-Check on the actual intended footprint, in light and dark, at rest and during hover or keyboard focus. Test one normal path and one error/recovery path, repeated fast switches, repeated instances, disabled clicks, system reduced motion, and fixed layout bounds across all transitions. Report the surfaces actually tested. Never equate preview behavior with deployment or real business operations.
+Check on the actual intended footprint, in light and dark, at rest and during hover or keyboard focus. Test the normal path and, only when supported, failure and recovery, repeated fast switches, repeated instances, disabled clicks, system reduced motion, and fixed layout bounds across all transitions. Report the surfaces actually tested. Never equate preview behavior with deployment or real business operations.
 
-## 中文快速指南\n\n状态由主体自身的形变、材质和部件运动表达。禁止外挂角标、在主体内嵌入对勾或叠加感叹号。辅助元素必须与主体同风格、有物理联系。云同步失败复用纸团冷灰雨云，铃铛完成时回摆收稳。保留文字提示和无障碍名称。
+## 中文快速指南
+
+Living Icons 是 Link 原创的「生命化极简主义」图标设计语言。先确认使用场景，再逐项列出真实状态和转换条件。状态数量不限，不给每个图标套六态。静态展示、二态切换和多阶段任务都可以。预览、演示与导出只保留本场景的状态。稿件编辑时固定纸张、折角和前两行，仅让末行沿原有排版伸缩。\n\n状态由主体自身的形变、材质和部件运动表达。禁止外挂角标、在主体内嵌入对勾或叠加感叹号。辅助元素必须与主体同风格、有物理联系。云同步失败复用纸团冷灰雨云，铃铛完成时回摆收稳。保留文字提示和无障碍名称。
 
 1. 先看现有界面、实际像素尺寸、深浅主题和真实业务状态。没有基线时标注假设，不把概念稿说成已验收。
 2. 用一眼可认的轮廓和轻拟物材质。让云漂浮、铃铛摆动、纸飞机滑翔，避免套用同一段动效。

@@ -1,4 +1,4 @@
-# Living Icons 1.4.0 API
+# Living Icons 1.4.1 API
 
 Use the dependency-free SVG Web Component at `assets/living-icon.js`. Copy it verbatim alongside the app importing it. The studio and its exported single-file HTML embed this same runtime. No remote scripts or fonts are required.
 
@@ -27,7 +27,7 @@ Hover and focus produce feedback without changing `state`. Passive status icons 
 
 ### Use a studio export
 
-The exported JSON captures the size, theme, state and all state profiles, including untouched defaults. `version` is informational. Apply it explicitly.
+The exported JSON captures the size, theme, state and the profiles in the selected scenario, including their defaults. `version` is informational. Apply it explicitly.
 
 ```js
 const icon = document.querySelector('#sync-icon');
@@ -60,3 +60,20 @@ import {LivingIcon} from './LivingIcon.jsx';
 ```
 
 For native apps and WeChat Mini Programs, use the skill for design and export parameters as a reference. The bundled browser runtime requires Web Components, DOM and SVG, and is not a drop-in native library.
+
+## Scenario-specific states
+
+Read `LivingIcons.catalog.find(i => i.id === 'cloud').states` for the example flow. Use `item.caption(key, 'zh-CN')` or `item.caption(key, 'en')` for the matching label. The low-level `LivingIcons.states` list remains available for older integrations. Do not enumerate it as the UI for every task.
+
+Use project terms directly. The following local toggle exposes only two states.
+
+```js
+const heart = document.querySelector('living-icon[icon="heart"]');
+const reflectFavorite = LivingIcons.bindScene(heart, {
+  off: {pose: 'idle', label: '未收藏'},
+  on: {pose: 'success', label: '已收藏'}
+});
+reflectFavorite(isFavorite ? 'on' : 'off');
+```
+
+The binding accepts any number of named conditions. Unsupported names throw before changing the displayed icon. A shared pose is suitable only when labels can convey the difference. Add a dedicated motion when the behavior must look different.

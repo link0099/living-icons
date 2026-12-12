@@ -1,6 +1,6 @@
 # Living Minimalism
 
-**Minimal in form. Alive in motion.** Use this as the product team's design-language label, not as a claim about an established design school. Its two roots are organic skeuomorphism and living micro-interactions.
+**Minimal in form. Alive in motion.** Living Minimalism is Link’s original design language for Living Icons. Its two roots are organic skeuomorphism and living micro-interactions.
 
 | Keyword | Concrete application |
 |---|---|
